@@ -130,6 +130,21 @@ call before the workshop and put the proceedings on line in time for
 
 <p>Please <strong>do not</strong> add the signed forms to your pull request, your fork or any other public repository, because they contain signatures and contact details. Send them privately to the series editors instead: put them all in a single zip file called <code>vXpermissions.zip</code>, where <code>X</code> is your volume number, and upload it using the private upload link the series editors sent you when your repository was ready. You do not need an account to use it. If you do not have the link, ask for it at <a href="mailto:proceedings@mlr.press">proceedings@mlr.press</a>. Please do not post the link publicly.</p>
 
+<h2>How Large can my Proceedings be?</h2>
+
+<p>There are two limits:</p>
+
+<ul>
+  <li>Each paper PDF and each supplementary file must be no larger than 20MB.</li>
+  <li>The whole volume repository must be no larger than 10GB, including its git history.</li>
+</ul>
+
+<p>Please include the 20MB limit in the camera-ready instructions you send to authors. Large PDFs can usually be reduced by compressing or downsampling their images.</p>
+
+<p>Large volumes need to keep well below 20MB per file to fit in 10GB: with 1,000 papers, the files for each paper must average less than 10MB. A file stays in the git history after it is replaced or deleted, so check file sizes before you commit. To see the size of your repository, run <code>git count-objects -vH</code> in a full clone and add together <code>size</code> and <code>size-pack</code>.</p>
+
+<p>If you expect your volume to be larger than 10GB, contact the series editors at <a href="mailto:proceedings@mlr.press">proceedings@mlr.press</a> before adding any files.</p>
+
 <h2>How do I check my submission with <code>pmlint</code>?</h2>
 
 <p>Volume repositories run a GitHub Actions check called <code>pmlint</code> on the initial submission pull request. It validates BibTeX hygiene, PDF placement, and related intake rules from the <a href="https://github.com/mlresearch/papersite">papersite</a> tooling. You can wait for that CI check, or install and run the same tool locally before opening (or updating) the PR.</p>
